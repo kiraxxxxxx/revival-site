@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+
+<!-- LAUNCH BUILD — facility owner's name withheld until the NOC and related
+     formalities are in place (Faisal, 2026-09-06). The named version is kept
+     at with-facility-name.html and can be swapped in on the day. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://revival-project.com/" hreflang="en" rel="alternate"/>
+<link href="https://revival-project.com/ja/" hreflang="ja" rel="alternate"/>
+<title>REVIVAL — 産業を、暮らしを、地球を、取り戻す。</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#16181b; --ink-2:#3a3f45; --mute:#5d636a; --line:#dde1e5; --line-2:#c9ced4;
+    --bg:#ffffff; --alt:#f2f4f6; --ai:#1f2b45; --ai-2:#2f3e5e;
+    --serif:'Newsreader',Georgia,serif; --sans:'Source Sans 3','Helvetica Neue',Arial,sans-serif;
+    --wrap:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:72px;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--ai);color:#fff;}
+  a{color:inherit;} img{max-width:100%;display:block;}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px;}
+  @media(max-width:600px){.wrap{padding:0 20px;}}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;}
+  h4,h5,h6{font-family:var(--sans);font-weight:600;}
+  section{position:relative;padding:96px 0;border-top:1px solid var(--line);}
+  section.dark{background:var(--alt);}
+  @media(max-width:700px){section{padding:64px 0;}}
+
+  /* section heading: one label line + headline */
+  .section-tag{font-size:14px;font-weight:600;color:var(--ai);margin-bottom:4px;}
+  .eyebrow{font-size:14px;color:var(--mute);margin-bottom:18px;}
+  .lede{font-size:clamp(28px,3.4vw,42px);line-height:1.16;max-width:880px;}
+  p.body-copy{max-width:680px;font-size:17px;color:var(--ink-2);}
+
+  /* nav */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 32px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);}
+  .brandmark{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brandmark img.mark{width:28px;height:28px;object-fit:contain;}
+  .brandmark span{font-family:var(--serif);font-size:21px;font-weight:500;}
+  header.nav nav{display:flex;gap:22px;font-size:14.5px;}
+  header.nav nav a{text-decoration:none;color:var(--ink-2);white-space:nowrap;}
+  header.nav nav a:hover{color:var(--ai);text-decoration:underline;text-underline-offset:4px;}
+  .nav-cta{background:var(--ai);color:#fff;padding:9px 18px;font-size:14.5px;text-decoration:none;white-space:nowrap;}
+  .nav-cta:hover{background:var(--ai-2);}
+  @media(max-width:1100px){header.nav nav{display:none;}}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);min-height:min(100svh,880px);padding:0;border-top:0;}
+  .hero-inner{padding:150px 48px 64px max(32px,calc((100vw - var(--wrap))/2 + 32px));display:flex;flex-direction:column;justify-content:center;}
+  .hero-photo{margin:0;min-height:420px;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;}.hero-inner{padding:120px 20px 40px;}.hero-photo{min-height:340px;order:2;}}
+  .hero .eyebrow{color:var(--ai);font-weight:600;margin-bottom:18px;}
+  .hero h1{font-size:clamp(36px,4.4vw,60px);line-height:1.05;}
+  .hero-sub{margin-top:24px;max-width:600px;font-size:18px;color:var(--ink-2);}
+  .hero-actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;}
+  .audience-row{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+  @media(max-width:700px){.audience-row{grid-template-columns:1fr;gap:18px;}}
+  .audience-row a{text-decoration:none;border-top:2px solid var(--ink);padding-top:12px;display:block;}
+  .audience-row a:hover h5{color:var(--ai);text-decoration:underline;text-underline-offset:3px;}
+  .audience-row .tag{font-size:14px;color:var(--mute);}
+  .audience-row h5{font-size:17px;margin:2px 0 4px;}
+  .audience-row p{font-size:15px;color:var(--ink-2);}
+
+  .btn{display:inline-block;background:var(--ai);color:#fff;padding:13px 22px;font-size:15.5px;font-weight:600;text-decoration:none;border:1px solid var(--ai);}
+  .btn:hover{background:var(--ai-2);}
+  .btn-line{display:inline-block;border:1px solid var(--ai);color:var(--ai);padding:13px 22px;font-size:15.5px;font-weight:600;text-decoration:none;background:#fff;}
+  .btn-line:hover{background:var(--alt);}
+
+  .callout{border-top:1px solid var(--ink);padding:22px 0 0;margin-top:48px;max-width:820px;}
+  .callout h4{font-size:18px;margin-bottom:8px;}
+  .callout p{font-size:16px;color:var(--ink-2);}
+
+  /* hub */
+  .hub-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center;margin-top:48px;}
+  @media(max-width:900px){.hub-wrap{grid-template-columns:1fr;gap:32px;}}
+  .hub-diagram{width:100%;max-width:440px;aspect-ratio:1/1;}
+  .stakeholders>div{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);}
+  .stakeholders>div:last-child{border-bottom:1px solid var(--line);}
+  .mk{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;}
+  .stakeholders h5,.japan-list h5{font-size:16px;margin-bottom:2px;}
+  .stakeholders p,.japan-list p{font-size:15px;color:var(--ink-2);}
+
+  .formula{margin-top:36px;font-size:17px;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:baseline;row-gap:4px;}
+  .formula span.node{font-weight:600;color:var(--ink);}
+  .formula span.op,.formula span.arrow{color:var(--mute);margin:0 8px;}
+  .formula span.node:last-child{color:var(--ai);}
+
+  /* key data: label | value rows */
+  .scale-grid{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;}
+  @media(max-width:760px){.scale-grid{grid-template-columns:1fr;}}
+  .scale-grid .cell{padding:12px 0;border-top:1px solid var(--line-2);}
+  .scale-grid .cell p{font-size:16px;color:var(--ink);}
+  .cap-grid,.impact-grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);}
+  @media(max-width:760px){.cap-grid,.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .cap-grid .cell,.impact-grid .cell{padding:18px 20px 18px 0;border-bottom:1px solid var(--line-2);}
+  .cap-grid .cell strong,.impact-grid .cell strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.8vw,36px);line-height:1.1;color:var(--ink);}
+  .cap-grid .cell span,.impact-grid .cell span{font-size:14.5px;color:var(--mute);display:block;margin-top:6px;}
+
+  .track-list{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;}
+  @media(max-width:760px){.track-list{grid-template-columns:1fr;}}
+  .track-list div{padding:12px 0 12px 18px;border-top:1px solid var(--line);position:relative;}
+  .track-list div::before{content:'';position:absolute;left:0;top:23px;width:6px;height:6px;background:var(--ai);}
+  .track-list .mk{display:none;}
+  .track-list p{font-size:16px;color:var(--ink-2);}
+
+  /* leadership */
+  .lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:48px;}
+  @media(max-width:900px){.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:560px){.lead-grid{grid-template-columns:1fr;}}
+  .lead-card{border-top:2px solid var(--ink);padding-top:16px;}
+  .lead-card .role{font-size:14px;color:var(--mute);margin-bottom:2px;}
+  .lead-card h5{font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:8px;}
+  .lead-card p{font-size:15px;color:var(--ink-2);}
+  .sub-head{font-family:var(--serif);font-size:24px;margin-top:64px;}
+  .advisor-grid{margin-top:16px;border-top:1px solid var(--ink);}
+  .advisor-grid>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  @media(max-width:760px){.advisor-grid>div{grid-template-columns:1fr;gap:2px;}}
+  .advisor-grid h6{font-size:15.5px;}
+  .advisor-grid .aff{color:var(--mute);}
+  .advisor-grid .dut{color:var(--ink-2);}
+
+  /* tiers */
+  .tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px;}
+  @media(max-width:860px){.tier-grid{grid-template-columns:1fr;gap:28px;}}
+  .tier .tier-label{font-size:15px;font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--ink);}
+  .tier.confirmed .tier-label{color:var(--ai);border-color:var(--ai);}
+  .tier.future .tier-label{color:var(--mute);border-color:var(--line-2);}
+  .tier ul{list-style:none;}
+  .tier li{font-size:16px;font-weight:600;padding:12px 0;border-bottom:1px solid var(--line);}
+  .tier li span{display:block;font-size:15px;font-weight:400;color:var(--ink-2);margin-top:2px;}
+
+  .japan-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:40px;}
+  @media(max-width:900px){.japan-grid{grid-template-columns:1fr;gap:32px;}}
+  .japan-list>div{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line-2);}
+  .japan-list>div:last-child{border-bottom:1px solid var(--line-2);}
+  .japan-grid .callout{margin-top:0;}
+
+  .brand-split{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;}
+  @media(max-width:900px){.brand-split{grid-template-columns:1fr;}}
+  .brand-panel{border:1px solid var(--line-2);padding:32px 30px;}
+  .brand-panel.ink{background:var(--ai);color:#fff;border-color:var(--ai);}
+  .brand-panel .jp{display:block;font-size:14px;color:var(--mute);margin-bottom:6px;font-family:'Noto Sans JP',var(--sans);}
+  .brand-panel.ink .jp{color:#c6cfe0;}
+  .brand-panel h3{font-size:28px;margin-bottom:10px;}
+  .brand-panel p{font-size:16px;color:var(--ink-2);margin-bottom:18px;}
+  .brand-panel.ink p{color:#e3e8f1;}
+  .spec-row{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:10px 0;border-top:1px solid var(--line);}
+  .brand-panel.ink .spec-row{border-color:rgba(255,255,255,.22);}
+  .spec-row span:first-child{color:var(--mute);}
+  .brand-panel.ink .spec-row span:first-child{color:#c6cfe0;}
+
+  .zeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px;}
+  @media(max-width:760px){.zeros{grid-template-columns:1fr;gap:22px;}}
+  .zeros .z{border-top:2px solid var(--ink);padding-top:14px;}
+  .zeros .z .n{font-size:14px;color:var(--mute);margin-bottom:2px;}
+  .zeros .z h4{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:6px;}
+  .zeros .z p{font-size:15.5px;color:var(--ink-2);}
+
+  .narrative-box{background:var(--alt);padding:26px 30px;margin-top:44px;max-width:760px;}
+  .narrative-box p{font-size:16px;color:var(--ink-2);}
+  .narrative-box cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--mute);}
+
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin-top:40px;}
+  .chain .node{font-size:15.5px;font-weight:600;padding:10px 14px;border:1px solid var(--line-2);background:#fff;}
+  .chain .node:last-child{background:var(--ai)!important;color:#fff;border-color:var(--ai);}
+  .chain .arrow{color:var(--mute);padding:0 8px;}
+
+  .media-row{margin-top:20px;font-size:16px;color:var(--ink-2);display:flex;flex-wrap:wrap;}
+  .media-row span:not(:last-child)::after{content:'·';color:var(--mute);margin:0 10px;}
+
+  /* contact */
+  .invite{background:var(--ai);color:#fff;border-top:0;}
+  .invite .eyebrow{color:#c6cfe0;}
+  .invite-head{max-width:820px;margin-bottom:48px;}
+  .invite-head h2{font-size:clamp(26px,3.2vw,40px);line-height:1.2;}
+  .invite-head p{margin-top:16px;font-size:17px;color:#dfe5ef;}
+  .track-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+  @media(max-width:900px){.track-grid{grid-template-columns:1fr;}}
+  .track{border-top:2px solid #fff;padding-top:16px;}
+  .track .tk-label{font-size:14px;color:#c6cfe0;margin-bottom:4px;}
+  .track h3{font-size:24px;margin-bottom:8px;}
+  .track p.d{font-size:15.5px;color:#dfe5ef;margin-bottom:18px;}
+  .invite .btn{background:#fff;color:var(--ai);border-color:#fff;}
+  .invite .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);}
+  .office-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid rgba(255,255,255,.25);padding-top:32px;}
+  @media(max-width:760px){.office-grid{grid-template-columns:1fr;gap:24px;}}
+  .office-grid h5{font-size:15px;margin-bottom:6px;}
+  .office-grid p{font-size:15.5px;color:#dfe5ef;line-height:1.75;}
+
+  footer{background:var(--ink);color:#b9bec4;padding:48px 0 28px;font-size:14.5px;}
+  .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #33373c;margin-bottom:20px;}
+  .foot-brand{display:flex;align-items:center;gap:10px;}
+  .foot-brand span{font-family:var(--serif);font-size:20px;color:#fff;}
+  .foot-nav{display:grid;grid-template-columns:repeat(4,auto);gap:8px 28px;}
+  @media(max-width:600px){.foot-nav{grid-template-columns:repeat(2,auto);}}
+  .foot-nav a{text-decoration:none;color:#d7dbdf;}
+  .foot-nav a:hover{color:#fff;text-decoration:underline;}
+  .foot-bottom{display:flex;justify-content:space-between;font-size:13.5px;flex-wrap:wrap;gap:10px;}
+
+  .tri-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px;}
+  @media(max-width:820px){.tri-grid{grid-template-columns:1fr;gap:24px;}}
+  .tri{border-top:2px solid var(--ink);padding-top:14px;}
+  .tri .cty{display:block;font-size:14px;font-weight:600;color:var(--ai);margin-bottom:2px;}
+  .tri h4{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:8px;}
+  .tri p{font-size:15.5px;color:var(--ink-2);}
+
+  .figure{margin-top:48px;}
+  .figure img.band{width:100%;aspect-ratio:21/9;object-fit:cover;}
+  .figure figcaption,.fig-cell .cap{font-size:14px;color:var(--mute);margin-top:8px;}
+  .fig-grid{display:grid;gap:16px;margin-top:32px;}
+  .fig-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .fig-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .fig-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  @media(max-width:900px){.fig-4{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:760px){.fig-3{grid-template-columns:repeat(2,minmax(0,1fr));}.fig-2{grid-template-columns:1fr;}}
+  @media(max-width:520px){.fig-3,.fig-4{grid-template-columns:1fr;}}
+  .fig-cell img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  #buyers .fig-cell img{aspect-ratio:1/1;background:var(--alt);}
+
+  .slides{position:relative;overflow:hidden;background:var(--alt);}
+  .slides .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;}
+  .slides .slide.on{opacity:1;}
+  .dots{position:absolute;left:24px;bottom:20px;display:flex;align-items:center;gap:10px;z-index:3;}
+  .dots button{width:28px;height:3px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;}
+  .dots button[aria-current=true]{background:#fff;}
+  .dots button::before{content:'';display:block;height:24px;margin-top:-10px;}
+  .dots .pp{width:auto;height:auto;background:rgba(22,24,27,.55);color:#fff;font:600 12px/1 var(--sans);padding:6px 10px;margin-left:6px;}
+  .dots .pp::before{display:none;}
+  .lang{display:flex;gap:4px;font-size:14px;color:var(--mute);white-space:nowrap;}
+  .lang a{text-decoration:none;color:var(--ink-2);padding:4px 6px;}
+  .lang a[aria-current=page]{color:var(--ai);font-weight:600;text-decoration:underline;text-underline-offset:4px;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  @media(max-width:600px){.nav-cta{display:none;} header.nav{padding:12px 20px;}}
+  /* full-bleed hero (v2) */
+  .hero{position:relative;display:block;min-height:min(92svh,880px);padding:0;border-top:0;color:#fff;overflow:hidden;background:#1c2330;}
+  .hero .slides{position:absolute;inset:0;min-height:0;}
+  .hero .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(12,16,24,.78) 0%,rgba(12,16,24,.45) 38%,rgba(12,16,24,.05) 70%),linear-gradient(to right,rgba(12,16,24,.45) 0%,rgba(12,16,24,0) 60%);}
+  .hero .hero-inner{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto;padding:140px 32px 76px;min-height:min(92svh,880px);display:flex;flex-direction:column;justify-content:flex-end;}
+  .hero .eyebrow{color:#dfe5ef;}
+  .hero h1{color:#fff;font-size:clamp(36px,4.8vw,70px);line-height:1.04;}
+  .hero-sub{color:#eef1f5;max-width:600px;}
+  .hero .btn{background:#fff;color:var(--ai);border-color:#fff;}
+  .hero .btn:hover{background:#e9edf3;}
+  .hero .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.8);}
+  .hero .btn-line:hover{background:rgba(255,255,255,.12);}
+  .hero .dots{left:auto;right:32px;bottom:30px;}
+  @media(max-width:700px){.hero,.hero .hero-inner{min-height:86svh;}.hero .hero-inner{padding:110px 20px 70px;}.hero .dots{right:20px;bottom:22px;}}
+  .aud-band{padding:44px 0 8px;}
+  .aud-band .audience-row{margin-top:0;}
+  html[lang=ja] body{font-family:'Source Sans 3','Noto Sans JP',sans-serif;line-height:1.85;}
+  html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3,html[lang=ja] .lede,html[lang=ja] .lead-card h5,html[lang=ja] .tri h4,html[lang=ja] .zeros .z h4,html[lang=ja] .cap-grid strong,html[lang=ja] .impact-grid strong{font-family:'Newsreader','Noto Serif JP',serif;letter-spacing:0;}
+  html[lang=ja] .hero h1{font-size:clamp(32px,4.2vw,58px);line-height:1.25;max-width:none;}
+  html[lang=ja] .lede{line-height:1.45;font-size:clamp(24px,2.8vw,34px);}
+  html[lang=ja] p, html[lang=ja] li{line-break:strict;}
+  .reveal{opacity:0;transition:opacity .6s ease;}
+  .reveal.in{opacity:1;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transition:none;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<header class="nav" id="siteNav">
+<a class="brandmark" href="#top">
+<img alt="REVIVAL" class="mark" src="../assets/logo-mark.png"/>
+<span>REVIVAL</span>
+</a>
+<nav>
+<a href="#platform">REVIVAL</a>
+<a href="#industrial">産業基盤</a>
+<a href="#people">経営陣</a>
+<a href="#capital">資本</a>
+<a href="#buyers">バイヤー</a>
+<a href="#japan">日本</a>
+<a href="#sustainability">サステナビリティ</a>
+<a href="#impact">インパクト</a>
+</nav>
+<div class="nav-right">
+<div class="lang"><a href="../index.html" hreflang="en" lang="en">EN</a><a aria-current="page" href="index.html" hreflang="ja">日本語</a></div>
+<a class="nav-cta" href="#contact">お問い合わせ</a>
+</div>
+</header>
+<!-- HERO -->
+<section class="hero" id="top">
+<figure aria-label="写真" aria-roledescription="carousel" class="hero-photo slides">
+<img alt="バングラデシュの湖の夜明け" class="slide on" src="../assets/img/hero-lake-dawn.jpg" style="object-position:50% 55%"/>
+<img alt="夕暮れの水面と四つ手網" class="slide" loading="lazy" src="../assets/img/hero-lake-nets.jpg" style="object-position:50% 50%"/>
+<img alt="ノクシカタの手刺繍" class="slide" loading="lazy" src="../assets/img/hero-nakshi-hands.jpg" style="object-position:60% 50%"/>
+<img alt="再生繊維に置かれた手" class="slide" loading="lazy" src="../assets/img/hero-fibre-hand.jpg" style="object-position:60% 50%"/>
+<div class="scrim"></div>
+<div class="dots"><button aria-current="true" aria-label="写真 1" type="button"></button><button aria-label="写真 2" type="button"></button><button aria-label="写真 3" type="button"></button><button aria-label="写真 4" type="button"></button><button type="button" class="pp" aria-label="停止" data-play-label="再生">停止</button></div>
+</figure>
+<div class="hero-inner">
+<div class="eyebrow">産業・投資・サステナビリティのプラットフォーム — バングラデシュ × 日本</div>
+<h1>産業を、取り戻す。<br/>暮らしを、取り戻す。<br/>地球を、取り戻す。</h1>
+<p class="hero-sub">REVIVALは、産業の回復を待つのではなく、産業が回復するための仕組みをつくっています。経営難に陥った産業資産を軸に、資本・運営者・バイヤー・政府をつなぎます。その第一歩が、バングラデシュ最大級の垂直統合型縫製コンプレックスの再稼働です。</p>
+<div class="hero-actions">
+<a class="btn" href="#buyers">バングラデシュから調達する</a>
+<a class="btn-line" href="#capital">投資の概要を見る</a>
+</div>
+</div>
+</section>
+<div class="aud-band"><div class="wrap"> <div class="audience-row">
+<a href="#industrial">
+<div class="tag">政府の方へ</div>
+<h5>国の経済にとっての価値</h5>
+<p>止まっていた生産能力を、国の規模で再び稼働させます。</p>
+</a>
+<a href="#capital">
+<div class="tag">投資家の方へ</div>
+<h5>規模と実行力</h5>
+<p>仕組みが整い、監査を受けた形で、再生案件に参加できます。</p>
+</a>
+<a href="#buyers">
+<div class="tag">バイヤーの方へ</div>
+<h5>信頼できる調達ルート</h5>
+<p>認証を受けた生産能力、安定性、品質管理。</p>
+</a>
+</div>
+</div></div>
+<!-- WHO WE ARE / PLATFORM -->
+<section id="platform">
+<div class="wrap">
+<div class="section-tag reveal">REVIVAL</div>
+<div class="eyebrow reveal">私たちについて</div>
+<h2 class="lede reveal">産業再生のためのマーケットプレイスであり、実行のプラットフォームです。ひとつの工場でも、ひとつの取引でもありません。</h2>
+<p class="body-copy reveal" style="margin-top:20px;">経営難にあっても本来の価値を持つ産業資産があれば、REVIVALはそれを再び生産に戻すために必要な資本・運営者・バイヤー・戦略パートナーを集めます。最初の取り組みは、このモデルを大規模に示す実証であり、REVIVALのすべてではありません。</p>
+<div class="callout reveal">
+<h4>REVIVAL：世界市場に向けて、バングラデシュの産業を立て直す</h4>
+<p>REVIVALは独立したプラットフォームであり、ファッションブランドです。海外・在外バングラデシュ人（NRB）の資本、政府の支援、金融機関、海外の運営者、日本のパートナー、世界のバイヤー、現地の産業資産を集め、REVIVAL自身の経営と事業基盤がそのすべてをまとめます。この最初の取り組みが成功すれば、同じモデルをバングラデシュの他の経営難の産業資産にも展開できるよう設計されています。</p>
+</div>
+<div class="hub-wrap">
+<svg class="hub-diagram reveal" fill="none" viewbox="0 0 420 420">
+<circle cx="210" cy="210" r="150" stroke="#c9ced4" stroke-width="1"></circle>
+<circle cx="210" cy="210" fill="#1f2b45" r="52"></circle>
+<text fill="#ffffff" font-family="Newsreader, Georgia, serif" font-size="15" text-anchor="middle" x="210" y="205">REVIVAL</text>
+<text fill="#c6cfe0" font-family="Source Sans 3, Arial, sans-serif" font-size="9" text-anchor="middle" x="210" y="222">PLATFORM</text>
+<g stroke="#9aa3ae" stroke-width="1">
+<line x1="210" x2="210" y1="210" y2="55"></line><line x1="210" x2="345" y1="210" y2="115"></line>
+<line x1="210" x2="345" y1="210" y2="210"></line><line x1="210" x2="345" y1="210" y2="305"></line>
+<line x1="210" x2="210" y1="210" y2="365"></line><line x1="210" x2="75" y1="210" y2="305"></line>
+<line x1="210" x2="75" y1="210" y2="115"></line>
+</g>
+<g fill="#16181b" font-family="Source Sans 3, Arial, sans-serif" font-size="12" font-weight="600">
+<text text-anchor="middle" x="210" y="46">資本</text>
+<text text-anchor="middle" x="345" y="106">政府</text>
+<text text-anchor="middle" x="358" y="214">銀行</text>
+<text text-anchor="middle" x="345" y="325">運営者</text>
+<text text-anchor="middle" x="210" y="387">バイヤー</text>
+<text text-anchor="middle" x="75" y="325">日本のパートナー</text>
+<text text-anchor="middle" x="70" y="106">現地の資産</text>
+</g>
+</svg>
+<div class="stakeholders reveal">
+<div><span class="mk">01</span><div><h5>海外・在外バングラデシュ人（NRB）の資本</h5><p>公的救済を待たずに再稼働を賄えるよう組まれた資金。</p></div></div>
+<div><span class="mk">02</span><div><h5>政府の支援</h5><p>再稼働を国の優先課題とする政策支援と、投資当局の承認。</p></div></div>
+<div><span class="mk">03</span><div><h5>金融機関</h5><p>指定銀行が、資金の払い出し・返済・外貨の流れを管理します。</p></div></div>
+<div><span class="mk">04</span><div><h5>海外の運営者と日本のパートナー</h5><p>バイヤーがすでに信頼している生産管理と品質基準。</p></div></div>
+<div><span class="mk">05</span><div><h5>世界のバイヤー</h5><p>生産ラインを埋める注文。それが、雇用が戻る実際の仕組みです。</p></div></div>
+<div><span class="mk">06</span><div><h5>現地の産業資産</h5><p>既存の工場・人材・設備を、ゼロから建て直すのではなく、借りて運営します。</p></div></div>
+</div>
+</div>
+<h3 class="lede reveal" style="font-size:clamp(20px,2.2vw,27px);margin-top:70px;">3か国で、ひとつの事業基盤。</h3>
+<p class="body-copy reveal" style="margin-top:16px;">REVIVALは一国だけの事業ではありません。ひとつの会社にそろうことがめったにない3つの力の上に成り立っており、その組み合わせこそがこのモデルを動かします。</p>
+<div class="tri-grid reveal">
+<div class="tri">
+<span class="cty">日本</span>
+<h4>デザインと品質の考え方</h4>
+<p>日本のバイヤーが求める規律、基準、長期的な視点。REVIVALは九州大学での研究から日本で生まれ、福岡で登記しています。</p>
+</div>
+<div class="tri">
+<span class="cty">バングラデシュ</span>
+<h4>ものづくりと手仕事</h4>
+<p>工業規模の縫製と、いまも息づく手仕事の伝統（ノクシカタ、ジャムダニ、カディ）。この両方を同時に提供できる生産国は、ほかにありません。</p>
+</div>
+<div class="tri">
+<span class="cty">中国</span>
+<h4>生産と運営のノウハウ</h4>
+<p>生産技術と運営の規律を、REVIVALとBestingの合弁を通じて取り入れています。</p>
+</div>
+</div>
+<div class="callout reveal">
+<h4>REVIVALは、プラットフォームであると同時にバイヤーでもあります</h4>
+<p>事業として適切な場合、REVIVALは自らブランドとして、またバイヤーとして動きます。第三者の注文を待つのではなく、再稼働した工場に注文を出し、再開を持続させる需要をつくります。</p>
+</div>
+<figure class="figure reveal">
+<img alt="ベンガル・デルタの空撮" class="band" src="../assets/img/hero-delta.jpg"/>
+<figcaption>REVIVALが再び動かそうとしている産業の基盤は、このデルタに広がっています。世界の衣料の大きな部分をつくる国です。</figcaption>
+</figure>
+</div>
+</section>
+<!-- INDUSTRIAL CAPABILITY -->
+<section id="industrial">
+<div class="wrap">
+<div class="section-tag reveal">産業基盤</div>
+<div class="eyebrow reveal">産業再生の取り組み</div>
+<h2 class="lede reveal">320エーカー、12の縫製ユニット。このモデルが機能することを示す、最初の実証です。</h2>
+<p class="body-copy reveal" style="margin-top:20px;">世界有数のアパレルブランドに供給するために建てられた、バングラデシュ最大級の垂直統合型縫製コンプレックスは、2020年代初め、パンデミックによる需要の急減と貿易金融の凍結で止まりました。REVIVALの再稼働計画は、上で述べたプラットフォームモデルを大規模に示す最初の実証です。</p>
+<div class="formula reveal">
+<span class="node">資本</span><span class="op">+</span><span class="node">経営</span><span class="op">+</span><span class="node">生産</span><span class="op">+</span><span class="node">バイヤー</span><span class="op">+</span><span class="node">技術</span><span class="op">+</span><span class="node">サステナビリティ</span><span class="arrow">→</span><span class="node">産業の再生</span>
+</div>
+<div class="scale-grid reveal">
+<div class="cell"><p>45,000人以上の暮らしの回復を目標</p></div>
+<div class="cell"><p>大規模な輸出能力の再稼働</p></div>
+<div class="cell"><p>海外の資本とノウハウの結集</p></div>
+<div class="cell"><p>主要な生産資産の稼働再開</p></div>
+<div class="cell"><p>ひとつの企業グループを越えて広げられるよう設計されたモデル</p></div>
+<div class="cell"><p>過去の最大生産能力に向けて、約2年で立て直す計画</p></div>
+</div>
+<div class="cap-grid reveal">
+<div class="cell"><strong>320 ac</strong><span>施設の総面積</span></div>
+<div class="cell"><strong>288</strong><span>高速エアジェット織機</span></div>
+<div class="cell"><strong>500,000</strong><span>本格稼働時の1日あたり生産可能枚数</span></div>
+<div class="cell"><strong>ISO / OEKO-TEX</strong><span>取得済みの認証</span></div>
+</div>
+<p class="body-copy reveal" style="margin-top:44px;font-weight:600;color:var(--ink);">実績：このプラットフォームがすでに持っているもの</p>
+<div class="track-list reveal">
+<div><span class="mk">→</span><p>Bestingがバングラデシュに持つ確立した生産能力</p></div>
+<div><span class="mk">→</span><p>世界の主要アパレルブランドとの取引経験</p></div>
+<div><span class="mk">→</span><p>既存の製品と、完了した生産の実績</p></div>
+<div><span class="mk">→</span><p>社内のデザイン・製品開発の力</p></div>
+<div><span class="mk">→</span><p>バングラデシュの確立した産業エコシステムにおける実績の参照権</p></div>
+<div><span class="mk">→</span><p>長年の調達業務で築いた海外市場との関係</p></div>
+</div>
+<div class="callout reveal">
+<h4>自社の生産拠点を開発中</h4>
+<p>REVIVALとBestingは、チッタゴン・アノワラの中国経済特区（EPZ）に用地を確保しており、日本経済特区（EPZ）にも拠点を計画しています。REVIVALは借りた資産を再稼働させるだけでなく、自ら所有し運営する生産能力をつくっています。</p>
+</div>
+<figure class="figure reveal">
+<img alt="バングラデシュの提携工場の生産現場" class="band" src="../assets/img/factory-floor.jpg"/>
+<figcaption>生産現場（バングラデシュ・提携工場）。上の施設の数値は、再稼働を進めている産業コンプレックスのものです。REVIVALの役割は、それを借り、運営し、注文で埋めることです。</figcaption>
+</figure>
+<div class="fig-grid fig-3 reveal">
+<div class="fig-cell"><img alt="" src="../assets/img/factory-worker-1.jpg"/><div class="cap">現場でのパターンと裁断の作業</div></div>
+<div class="fig-cell"><img alt="" src="../assets/img/factory-cutting.jpg"/><div class="cap">部材の裁断（革・布）</div></div>
+<div class="fig-cell"><img alt="" src="../assets/img/factory-sewing.jpg"/><div class="cap">組み立てライン（提携工場）</div></div>
+</div>
+</div>
+</section>
+<!-- PEOPLE -->
+<section id="people">
+<div class="wrap">
+<div class="section-tag reveal">経営陣</div>
+<div class="eyebrow reveal">経営陣と実行体制</div>
+<h2 class="lede reveal">人は、構想より先に、人に投資する。</h2>
+<p class="body-copy reveal" style="margin-top:20px;">引き受けるのがいちばん難しいのは、実行のリスクです。生産計画は書くのはたやすく、実現は難しい。REVIVALは4か国にまたがるチームに支えられており、政府との関係、大手小売、工場運営、貿易金融、法務の組み立てを兼ね備えています。この計画を実行する人々は、Walmart、Disney、British American Tobacco、USAID、NTTで同等の任務をすでに担ってきました。</p>
+<div class="lead-grid reveal">
+<div class="lead-card">
+<div class="role">REVIVAL Global Ltd 創業者・CEO</div>
+<h5>Huda Mohammed Faisal</h5>
+<p>全体設計の責任者。事業戦略、政府との連携、世界のバイヤーとの関係を担当。バングラデシュ工科大学（BUET）建築学士、九州大学 遺産・環境デザイン修士。ムハマド・ユヌス教授の「3つのゼロ」に着想を得て、2018年に九州大学での研究からREVIVALを創業。</p>
+</div>
+<div class="lead-card">
+<div class="role">Besting Ltd 会長</div>
+<h5>Yahua Qi</h5>
+<p>運営の中心パートナー。生産規模、生産の実行、工場の立ち上げを担当。</p>
+</div>
+<div class="lead-card">
+<div class="role">REVIVAL Group Japan 社長</div>
+<h5>Zulfiquar Ali Chowdhury</h5>
+<p>組織的な実行と日本事業の責任者。日本企業の実行規律と、機関投資家への対応を担当。元 Tekken Corporation Japan カントリーディレクター。</p>
+</div>
+<div class="lead-card">
+<div class="role">規制・政府渉外</div>
+<h5>Mojibul Haque</h5>
+<p>規制・政府渉外の責任者。元 バングラデシュ政府 次官補。</p>
+</div>
+<div class="lead-card">
+<div class="role">REVIVAL Group Japan COO</div>
+<h5>Sunny Lu</h5>
+<p>貿易金融と資本構成の支援を担当。</p>
+</div>
+<div class="lead-card">
+<div class="role">REVIVAL Group クリエイティブディレクター</div>
+<h5>Ryo Yoshihashi (Kira)</h5>
+<p>ブランドのクリエイティブディレクター（日本・グローバルコレクション）。元 Monokuri。</p>
+</div>
+</div>
+<div class="sub-head reveal">シニアアドバイザー・実行チーム</div>
+<div class="advisor-grid reveal">
+<div><h6>Alauddin Mahmood</h6><div class="aff">エグゼクティブディレクター（繊維コンプレックス）</div><div class="dut">産業インフラ・運営ディレクター</div></div>
+<div><h6>Khalid Shahriar</h6><div class="aff">コンプライアンス・人事責任者（繊維コンプレックス）</div><div class="dut">チーフ・コンプライアンス／ESGオフィサー</div></div>
+<div><h6>M.S. Khan Shakil</h6><div class="aff">物流エグゼクティブディレクター（繊維コンプレックス）</div><div class="dut">輸出物流・貿易実務ディレクター</div></div>
+<div><h6>Azad Hossain</h6><div class="aff">STYLE Buying House（チッタゴン）マネージングディレクター</div><div class="dut">品質保証・海外バイヤー対応の責任者</div></div>
+<div><h6>Humayun Kabir</h6><div class="aff">元 British American Tobacco サプライチェーン・ディレクター</div><div class="dut">サプライチェーン設計の責任者</div></div>
+<div><h6>Mehdi Ali</h6><div class="aff">バングラデシュ商工会議所連合会（FBCCI）理事・元 バングラデシュ綿花協会 会長</div><div class="dut">原材料調達・商品戦略の責任者</div></div>
+<div><h6>Rokon Uddin Khan</h6><div class="aff">元 MTB・IFIC Bank シニアマネージャー</div><div class="dut">貿易金融・銀行実務アドバイザー</div></div>
+<div><h6>Munir Hossain</h6><div class="aff">REVIVAL Global Ltd 米国CMO・元 Walmart、Disney</div><div class="dut">米国市場の成長・小売展開の責任者</div></div>
+<div><h6>Eiji Kagawa</h6><div class="aff">Kagawa Wholesale Japan ディレクター</div><div class="dut">日本市場参入・小売連携の責任者</div></div>
+<div><h6>Masaharu Okada</h6><div class="aff">元 NTT 法務・NYU 弁護士</div><div class="dut">法務・組織設計の責任者</div></div>
+<div><h6>Jeremy Davis</h6><div class="aff">元 USAID チーフ・オブ・パーティ</div><div class="dut">ESG・持続可能な産業システムの責任者</div></div>
+<div><h6>Tokushu Inamura</h6><div class="aff">九州大学 助教</div><div class="dut">戦略・イノベーションアドバイザー（元 IDEO、Finnair、デンマーク・デザインカウンシル）</div></div>
+</div>
+<div class="track-list reveal" style="margin-top:52px;">
+<div><span class="mk">→</span><p><strong style="font-weight:600;color:var(--ink)">独立した監査と財務の透明性</strong><br/>資金の使い方と報告を、独立した第三者の監査の枠組みで管理します。</p></div>
+<div><span class="mk">→</span><p><strong style="font-weight:600;color:var(--ink)">政府レベルの支援</strong><br/>産業の再稼働を国の優先課題とする、投資当局の承認。</p></div>
+<div><span class="mk">→</span><p><strong style="font-weight:600;color:var(--ink)">学術から生まれた</strong><br/>ムハマド・ユヌス教授の「3つのゼロ」を土台に、九州大学での研究から創業。</p></div>
+<div><span class="mk">→</span><p><strong style="font-weight:600;color:var(--ink)">経営チーム</strong><br/>経営陣は任命済み。バングラデシュ・日本・中国・米国にまたがる12名のシニアアドバイザー・実行チームが支えます。</p></div>
+</div>
+</div>
+</section>
+<!-- CAPITAL / ECOSYSTEM -->
+<section class="dark" id="capital">
+<div class="wrap">
+<div class="section-tag reveal">資本</div>
+<div class="eyebrow reveal">戦略的エコシステム</div>
+<h2 class="lede reveal">REVIVALは、すべてを自社で抱えるのではなく、資本・運営者・バイヤー・産業資産を結びつけます。</h2>
+<p class="body-copy reveal" style="margin-top:20px;">それぞれの状況がひと目でわかるよう、関係を3つの区分で示しています。</p>
+<div class="tier-grid reveal">
+<div class="tier confirmed">
+<div class="tier-label">確定したパートナー</div>
+<ul>
+<li>Besting Ltd.<span>合弁パートナー・投資家（1,700万米ドル）— 生産と運営の能力</span></li>
+<li>Charter HCP<span>投資パートナー（2,300万米ドル）— 投資契約を締結準備中</span></li>
+</ul>
+</div>
+<div class="tier strategic">
+<div class="tier-label">戦略的な関係</div>
+<ul>
+<li>指定輸出銀行<span>資金調達の仕組みと外貨管理</span></li>
+<li>独立した監査の枠組み<span>第三者監査と財務の透明性</span></li>
+</ul>
+</div>
+<div class="tier future">
+<div class="tier-label">今後の可能性</div>
+<ul>
+<li>追加の金融機関<span>規模拡大のための資金調達について協議中</span></li>
+<li>ESG・開発分野の投資家<span>Scope 3 の手段としての Fabric Credit</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- BUYERS / PRODUCTS -->
+<section id="buyers">
+<div class="wrap">
+<div class="section-tag reveal">バイヤー</div>
+<div class="eyebrow reveal">製品・ブランド・販路</div>
+<h2 class="lede reveal">REVIVALは、バングラデシュから調達するための信頼できるプラットフォームになれます。</h2>
+<p class="body-copy reveal" style="margin-top:20px;">このコンプレックスのこれまでの取引先には、御社のバイヤーが基準とするブランドがすでに含まれています。REVIVALはいま、その蓄積を、追跡可能なOEMの注文として動かすことに力を注いでいます。</p>
+<div class="tier-grid reveal">
+<div class="tier confirmed">
+<div class="tier-label">これまでの実績</div>
+<ul>
+<li>欧州・米国・日本のグローバルアパレルブランド<span>このコンプレックスの過去の生産取引先</span></li>
+</ul>
+</div>
+<div class="tier strategic">
+<div class="tier-label">戦略的な関係</div>
+<ul>
+<li>Besting Ltd. のバイヤーネットワーク<span>取引に向けて活動中、初回注文に注力</span></li>
+</ul>
+</div>
+<div class="tier future">
+<div class="tier-label">今後の可能性</div>
+<ul>
+<li>高島屋<span>小売での協業の可能性 — 検討段階であり、確定した注文ではありません</span></li>
+<li>伊勢丹<span>小売での協業の可能性 — 検討段階であり、確定した注文ではありません</span></li>
+<li>Kagawa Wholesale Office のネットワーク<span>約1,000店舗への流通の可能性（検証待ち）</span></li>
+</ul>
+</div>
+</div>
+<div class="fig-grid fig-4 reveal">
+<div class="fig-cell"><img alt="" src="../assets/img/kurohi-jacket-1.jpg"/><div class="cap">再生デニムにノクシカタを施した一点もの</div></div>
+<div class="fig-cell"><img alt="" src="../assets/img/product-espadrille-1.jpg"/><div class="cap">エスパドリーユ — 再生デニムのアッパー、ジュートと天然ゴムのソール</div></div>
+<div class="fig-cell"><img alt="" src="../assets/img/product-mask.jpg"/><div class="cap">手刺繍の製品を、店頭に並べられる状態で納品</div></div>
+<div class="fig-cell"><img alt="" src="../assets/img/product-bag.jpg"/><div class="cap">再生素材で織ったバッグ</div></div>
+</div>
+</div>
+</section>
+<!-- JAPAN -->
+<section class="dark" id="japan">
+<div class="wrap">
+<div class="section-tag reveal">日本とのパートナーシップ</div>
+<div class="eyebrow reveal">日本を土台に</div>
+<h2 class="lede reveal">REVIVALは九州大学での研究から始まりました。日本は、これから参入する市場ではなく、すべてが始まった場所です。</h2>
+<div class="japan-grid">
+<div class="japan-list reveal">
+<div><span class="mk">01</span><div><h5>始まり — 九州大学、2018年</h5><p>日本の循環の文化と、バングラデシュの手仕事を結ぶ学術研究から創業。</p></div></div>
+<div><span class="mk">02</span><div><h5>福岡の本社</h5><p>Revival Group Co. Ltd と Revival-LLC は、福岡で登記し、福岡を拠点に事業を行っています。</p></div></div>
+<div><span class="mk">03</span><div><h5>「もったいない」を経営の考え方に</h5><p>素材を大切にし、長い目で考える日本の倫理を、REVIVALのサプライチェーンの設計に組み込んでいます。</p></div></div>
+<div><span class="mk">04</span><div><h5>日本の商社・バイヤーのネットワーク</h5><p>生産の管理と日本のバイヤーへの紹介は、確立した商取引の関係を通じて行います。</p></div></div>
+</div>
+<div class="reveal">
+<div class="callout">
+<h4>クリエイティブの方向性</h4>
+<p>規律は日本に、魂はバングラデシュに。志は世界に、実行は商業として、そして影響は人に。これがREVIVALの立ち位置です。慈善事業でも、従来の縫製工場でも、単なるファッションブランドでもない、本気の産業変革のプラットフォームです。</p>
+</div>
+<p class="body-copy" style="margin-top:26px;">日本のパートナーに伝えたいことは明快です。バングラデシュの生産能力は、再び取引に開かれています。そしてREVIVALは、その能力を責任ある日本のバイヤーや投資家につなぐためのプラットフォームです。</p>
+</div>
+</div>
+<div class="fig-grid fig-2 reveal">
+<div class="fig-cell"><img alt="" class="wide" src="../assets/img/exhibition-1.jpg"/><div class="cap">展示されたREVIVALのテキスタイル</div></div>
+<div class="fig-cell"><img alt="" class="wide" src="../assets/img/product-box-1.jpg"/><div class="cap">日本の小売基準に合わせて開発したパッケージ</div></div>
+</div>
+</div>
+</section>
+<!-- SUSTAINABILITY -->
+<section id="sustainability">
+<div class="wrap">
+<div class="section-tag reveal">サステナビリティ</div>
+<div class="eyebrow reveal">循環の遺産 — 私たちの違い</div>
+<h2 class="lede reveal">REVIVALを支える産業エコシステムは、すでに世界の主要ブランドのためにデザインしています。REVIVALはその力を、循環し、追跡できる考え方へとつなぎます。</h2>
+<div class="zeros reveal">
+<div class="z"><div class="n">01</div><h4>貧困ゼロ</h4><p>出来高払いのぎりぎりの賃金に代えて、フェアトレードの契約と Fabric Credit による支払いを。</p></div>
+<div class="z"><div class="n">02</div><h4>失業ゼロ</h4><p>季節ごとのスポット買いではなく、OEMの注文を通じて、45,000人以上の暮らしの回復を目指します。</p></div>
+<div class="z"><div class="n">03</div><h4>正味の炭素ゼロ</h4><p>環境再生型のコットン、天然染料、循環型のデニムを、1キロ単位で検証。</p></div>
+</div>
+<div class="brand-split reveal">
+<div class="brand-panel ink">
+<span class="jp">記憶を織る</span>
+<h3>KUROHI シリーズ</h3>
+<p>REVIVALのランウェイ向けコレクション「記憶織（Kioku Ori）」。再生デニムとノクシカタ刺繍でつくり、REVIVALが目指す海外のランウェイに向けて開発しています。</p>
+<div class="spec-row"><span>目指す舞台</span><span>ニューヨーク・東京ファッションウィーク</span></div>
+<div class="spec-row"><span>状況</span><span>準備中</span></div>
+</div>
+<div class="brand-panel">
+<span class="jp">REVIVAL Jeans</span>
+<h3>ノクシカタ・デニム</h3>
+<p>生産で出たデニムの端材から仕立て直した一点もののジャケット。1着ごとに Fabric Soul のデジタル記録（素材の出どころ、職人の名前、検証済みの炭素削減量）が付きます。</p>
+<div class="spec-row"><span>制作時間</span><span>1着あたり40〜60時間</span></div>
+<div class="spec-row"><span>価格帯</span><span>$3,500 – $15,000</span></div>
+</div>
+</div>
+<div class="narrative-box reveal">
+<p>私たちの原点となる物語は、ソーシャル・フィクション・デザイン・コンペティション「World of Three Zeros」のために書かれ、2050年のダッカを描いています。川は再び澄み、Fabric Credit は循環する通貨になっています。これは物語の枠組みであり、財務の見通しではありません。その土台となる Fabric Credit は、廃棄を免れた繊維くずにひもづく、実在し検証できる単位で、企業の Scope 3 報告に使える形に組まれています。日本のメーカーや小売が自社の報告のために、ますます必要としている手段です。</p>
+<cite>REVIVAL: The City That Wore Its Memory — Social Business Fiction, 2026</cite>
+</div>
+<div class="fig-grid fig-2 reveal">
+<div class="fig-cell"><img alt="" class="wide" src="../assets/img/waste-textile-pile.jpg"/><div class="cap">before — 廃棄を待つ、生産後の繊維くず</div></div>
+<div class="fig-cell"><img alt="" class="wide" src="../assets/img/upcycled-leather-1.jpg"/><div class="cap">after — 端材を手でつなぎ、一枚のパネルに</div></div>
+</div>
+<div class="fig-grid fig-3 reveal">
+<div class="fig-cell"><img alt="" src="../assets/img/artisan-hands-1.jpg"/><div class="cap">ノクシカタ — ユネスコに認められた手刺繍</div></div>
+<div class="fig-cell"><img alt="" src="../assets/img/artisan-women-group.jpg"/><div class="cap">1枚のキルトを一緒に縫う女性の職人たち</div></div>
+<div class="fig-cell"><img alt="" src="../assets/img/handloom-1.jpg"/><div class="cap">手織り — ジャムダニの伝統</div></div>
+</div>
+</div>
+</section>
+<!-- FROM REVIVAL TO NEW VALUE -->
+<section class="dark" id="value">
+<div class="wrap">
+<div class="section-tag reveal">REVIVALから、新しい価値へ</div>
+<div class="eyebrow reveal">再稼働は土台であり、ゴールではありません</div>
+<h2 class="lede reveal">生産 → デザイン → 日本との協業 → ブランド → 小売 → 輸出 → 循環する製品 → 地域への影響。</h2>
+<div class="chain reveal">
+<div class="node">再稼働した工場</div><span class="arrow">→</span>
+<div class="node">日本とのデザイン協業</div><span class="arrow">→</span>
+<div class="node">世界のバイヤーからの注文</div><span class="arrow">→</span>
+<div class="node">バングラデシュでの生産</div><span class="arrow">→</span>
+<div class="node">海外での小売</div><span class="arrow">→</span>
+<div class="node">新たな投資</div><span class="arrow">→</span>
+<div class="node">さらなる雇用</div>
+</div>
+</div>
+</section>
+<!-- IMPACT / INTERNATIONAL POSITIONING -->
+<section id="impact">
+<div class="wrap">
+<div class="section-tag reveal">インパクト</div>
+<div class="eyebrow reveal">このモデルが取り戻すもの</div>
+<h2 class="lede reveal">バングラデシュの生産能力は、再び取引に開かれています。</h2>
+<div class="impact-grid reveal">
+<div class="cell"><strong>45,000+</strong><span>回復を目指す暮らし</span></div>
+<div class="cell"><strong>320 ac</strong><span>再稼働中の主力施設</span></div>
+<div class="cell"><strong>500,000</strong><span>フル稼働時の1日あたり生産可能枚数</span></div>
+<div class="cell"><strong>3</strong><span>ひとつの事業基盤でつながる国</span></div>
+</div>
+<p class="body-copy reveal" style="margin-top:40px;">REVIVALは、この物語をバングラデシュの外へ届けていきます。海外のファッション・製造・投資の関係者とつながり、東京とニューヨークのファッション業界のイベントに参加していく計画です。</p>
+<div class="media-row reveal">
+<span>海外メディアへの発信</span><span>東京ファッションウィーク</span><span>ニューヨーク・ファッションウィーク</span><span>業界・ESGのフォーラム</span>
+</div>
+<figure class="figure reveal">
+<img alt="" class="band" src="../assets/img/community-women.jpg"/>
+<figcaption>数字の向こうにある暮らし — REVIVALの生産ネットワークとつながる職人の家族。</figcaption>
+</figure>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="invite" id="contact">
+<div class="wrap">
+<div class="invite-head reveal">
+<div class="eyebrow">ご相談ください</div>
+<h2>注文のない投資では、再生は続きません。確かな生産のない注文では、成長は続きません。REVIVALは、その両方をつなぐためにあります。</h2>
+<p>バングラデシュとの関わり方に合わせて窓口をお選びください。どの窓口も同じチームにつながります。</p>
+</div>
+<div class="track-grid reveal">
+<div class="track">
+<div class="tk-label">政府・パートナーの方へ</div>
+<h3>国の経済にとっての価値</h3>
+<p class="d">政策での連携、雇用への効果、そして産業の再稼働を国の優先課題とする理由について。</p>
+<a class="btn-line" href="mailto:faisal@revival-project-life.com">REVIVAL Global に問い合わせる</a>
+</div>
+<div class="track">
+<div class="tk-label">投資家・金融機関の方へ</div>
+<h3>投資の概要</h3>
+<p class="d">仕組み、監査の枠組み、そしてひとつの産業資産を越えて広がるモデルの拡張性について。</p>
+<a class="btn" href="mailto:faisal@revival-project-life.com">投資概要資料を請求する</a>
+</div>
+<div class="track">
+<div class="tk-label">バイヤー・小売の方へ</div>
+<h3>ご注文</h3>
+<p class="d">OEMの生産能力、認証、カプセルコレクションやプライベートブランドでの協業について。</p>
+<a class="btn-line" href="mailto:faisal@revival-project-life.com">バイイングチームに相談する</a>
+</div>
+</div>
+<div class="office-grid reveal">
+<div>
+<h5>日本オフィス</h5>
+<p>Revival Group Co. Ltd &amp; Revival-LLC<br/>〒812-0884<br/>福岡県福岡市博多区寿町3-5-33<br/>携帯：070-7648-6292</p>
+</div>
+<div>
+<h5>バングラデシュオフィス</h5>
+<p>Revival Global Ltd.<br/>House 431 (4th Floor), Road 30,<br/>Mohakhali DOHS, Dhaka-1206, Bangladesh<br/>Mobile: +880 1777-330663</p>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-brand">
+<img alt="" height="30" src="../assets/logo-mark-light.png" style="object-fit:contain" width="30"/>
+<span>REVIVAL</span>
+</div>
+<nav aria-label="Site map" class="foot-nav">
+<a href="#platform">REVIVAL</a><a href="#industrial">産業基盤</a><a href="#people">経営陣</a><a href="#capital">資本</a>
+<a href="#buyers">バイヤー</a><a href="#japan">日本</a><a href="#sustainability">サステナビリティ</a><a href="#impact">インパクト</a>
+</nav>
+</div>
+<div class="foot-bottom">
+<span>© Revival Group Co. Ltd / Revival Global Ltd. — 産業を、暮らしを、地球を、取り戻す。</span>
+<span>faisal@revival-project-life.com</span><!-- TODO: 公開ドメイン確定後にメールを揃える -->
+</div>
+</div>
+</footer>
+<script>
+  const navEl = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => { navEl.classList.toggle('scrolled', window.scrollY > 40); }, {passive:true});
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  (function(){
+    var box=document.querySelector('.slides'); if(!box) return;
+    var s=box.querySelectorAll('.slide'), d=box.querySelectorAll('.dots button:not(.pp)'), pp=box.querySelector('.pp');
+    var i=0, t=null, reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){ s[i].classList.remove('on'); d[i].removeAttribute('aria-current'); i=(n+s.length)%s.length; s[i].classList.add('on'); d[i].setAttribute('aria-current','true'); }
+    function play(){ stop(); t=setInterval(function(){go(i+1);},5500); pp.textContent=pp.dataset.pause; pp.setAttribute('aria-label',pp.dataset.pause); }
+    function stop(){ if(t){clearInterval(t);t=null;} pp.textContent=pp.dataset.play; pp.setAttribute('aria-label',pp.dataset.play); }
+    pp.dataset.pause=pp.textContent; pp.dataset.play=pp.getAttribute('data-play-label')||'Play';
+    d.forEach(function(b,k){ b.addEventListener('click',function(){ go(k); if(t) play(); }); });
+    pp.addEventListener('click',function(){ t?stop():play(); });
+    if(!reduce) play(); else stop();
+  })();
+</script>
+</body>
+</html>
